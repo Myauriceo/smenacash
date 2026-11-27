@@ -5,22 +5,300 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Политика конфиденциальности — СменаКэш</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #0f172a; line-height: 1.65; }
-    h1, h2 { color: #1e3a8a; }
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    h1 {
+      color: var(--primary);
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    h2 {
+      color: var(--primary);
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 18px 0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <h1>Политика конфиденциальности приложения «СменаКэш»</h1>
-  <p>Дата обновления: 2026 год.</p>
-  <h2>1. Общие положения</h2>
-  <p>Настоящая Политика конфиденциальности описывает порядок обработки информации при использовании мобильного приложения «СменаКэш» в соответствии с Федеральным законом РФ № 152-ФЗ «О персональных данных».</p>
-  <h2>2. Какие данные хранятся на устройстве</h2>
-  <p>Все данные о рабочих сменах, тарифах, будильниках, больничных и комментариях хранятся исключительно локально на устройстве пользователя (или в файлах резервных копий, создаваемых самим пользователем) и не передаются на серверы разработчика.</p>
-  <h2>3. Рекламный SDK (Рекламная сеть Яндекса)</h2>
-  <p>В приложении используется Yandex Mobile Ads SDK (ООО «Яндекс») для показа рекламных объявлений. Рекламный партнёр может собирать обезличенные технические данные (рекламный идентификатор устройства, модель устройства, версию ОС, IP-адрес) для подбора релевантной рекламы в соответствии с Политикой конфиденциальности Яндекса: <a href="https://yandex.ru/legal/confidential/">https://yandex.ru/legal/confidential/</a>.</p>
-  <h2>4. Обращения в поддержку и отправка логов</h2>
-  <p>При добровольном нажатии кнопки «Сообщить об ошибке» приложение формирует письмо с прикреплённым файлом технических логов работы приложения и моделью устройства. Отправка осуществляется пользователем самостоятельно через свой почтовый клиент. Полученные данные используются только для исправления ошибок.</p>
-  <h2>5. Контакты разработчика</h2>
-  <p>По вопросам конфиденциальности обращайтесь по электронной почте: <a href="mailto:odinokoi.slonik@mail.ru">odinokoi.slonik@mail.ru</a>.</p>
+  <header class="topbar">
+    <a class="brand" id="brand" href="index.html">СменаКэш</a>
+    <nav class="lang-bar" aria-label="Language selector">
+      <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">Русский</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+      <button class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1 id="h1"></h1>
+    <p class="lead" id="updated"></p>
+    <div id="sectionsContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <div><a id="backLink" href="index.html"></a></div>
+    <div><a href="mailto:odinokoi.slonik@mail.ru">odinokoi.slonik@mail.ru</a></div>
+  </footer>
+
+  <script>
+    const TRANSLATIONS = {
+  "ru": {
+    "pageTitle": "Политика конфиденциальности — СменаКэш",
+    "brand": "СменаКэш",
+    "h1": "Политика конфиденциальности приложения «СменаКэш»",
+    "updated": "Дата обновления: 2026 год.",
+    "sections": [
+      [
+        "1. Общие положения",
+        "Настоящая Политика конфиденциальности описывает порядок обработки информации при использовании мобильного приложения «СменаКэш» в соответствии с Федеральным законом РФ № 152-ФЗ «О персональных данных»."
+      ],
+      [
+        "2. Какие данные хранятся на устройстве",
+        "Все данные о рабочих сменах, тарифах, будильниках, больничных, вычетах и комментариях хранятся исключительно локально на устройстве пользователя (или в файлах резервных копий JSON, создаваемых самим пользователем) и не передаются на серверы разработчика."
+      ],
+      [
+        "3. Рекламный SDK (Рекламная сеть Яндекса)",
+        "В приложении используется Yandex Mobile Ads SDK (ООО «Яндекс») для показа рекламных объявлений. Рекламный партнёр может собирать обезличенные технические данные (рекламный идентификатор устройства, модель устройства, версию ОС, IP-адрес) для подбора релевантной рекламы в соответствии с Политикой конфиденциальности Яндекса: <a href=\"https://yandex.ru/legal/confidential/\" target=\"_blank\" rel=\"noopener\">https://yandex.ru/legal/confidential/</a>."
+      ],
+      [
+        "4. Обращения в поддержку и отправка логов",
+        "При добровольном нажатии кнопки «Отправить на почту» в разделе обратной связи приложение формирует письмо с прикреплённым файлом технических логов работы приложения и моделью устройства. Отправка осуществляется пользователем самостоятельно через свой почтовый клиент. Полученные данные используются только для исправления ошибок."
+      ],
+      [
+        "5. Контакты разработчика",
+        "По вопросам конфиденциальности обращайтесь по электронной почте: <a href=\"mailto:odinokoi.slonik@mail.ru\">odinokoi.slonik@mail.ru</a>."
+      ]
+    ],
+    "backLink": "← На главную страницу и руководство"
+  },
+  "en": {
+    "pageTitle": "Privacy Policy — SmenaCash",
+    "brand": "SmenaCash",
+    "h1": "Privacy Policy for SmenaCash",
+    "updated": "Last updated: 2026.",
+    "sections": [
+      [
+        "1. General Provisions",
+        "This Privacy Policy explains how information is handled when you use the SmenaCash mobile application."
+      ],
+      [
+        "2. Data Stored Locally on Your Device",
+        "All records of your work shifts, hourly rates, alarms, sick leave, fines, deductions, and notes are stored strictly locally on your device (or in JSON backup files created and managed by you). This personal schedule data is never transmitted to any developer servers."
+      ],
+      [
+        "3. Advertising SDK (Yandex Mobile Ads)",
+        "The app uses Yandex Mobile Ads SDK to display optional rewarded videos and occasional interstitial ads. The advertising partner may collect anonymized technical data (such as advertising ID, device model, OS version, and IP address) to serve relevant ads in accordance with Yandex's Privacy Policy: <a href=\"https://yandex.com/legal/confidential/\" target=\"_blank\" rel=\"noopener\">https://yandex.com/legal/confidential/</a>."
+      ],
+      [
+        "4. Support Requests & Diagnostic Logs",
+        "When you voluntarily tap «Send via Email» in the bug report section, the app drafts an email attaching a local technical log file and basic device info (model and Android version). You send this email yourself via your chosen email app. The received data is used solely to diagnose and fix bugs."
+      ],
+      [
+        "5. Developer Contact",
+        "If you have any questions regarding privacy, please contact the developer at: <a href=\"mailto:odinokoi.slonik@mail.ru\">odinokoi.slonik@mail.ru</a>."
+      ]
+    ],
+    "backLink": "← Back to Home & User Guide"
+  },
+  "zh": {
+    "pageTitle": "隐私政策 — SmenaCash",
+    "brand": "SmenaCash",
+    "h1": "SmenaCash 应用隐私政策",
+    "updated": "更新日期：2026年。",
+    "sections": [
+      [
+        "1. 总则",
+        "本隐私政策说明您在使⽤ SmenaCash 移动应用时，相关信息的处理方式。"
+      ],
+      [
+        "2. 本地存储的数据",
+        "您记录的所有班次、时薪、闹钟、病假、罚款、扣除项和备注均仅保存在您的设备本地（或保存在您自行创建的 JSON 备份文件中），绝不会上传至开发者服务器。"
+      ],
+      [
+        "3. 广告 SDK（Yandex Mobile Ads）",
+        "本应用集成了 Yandex Mobile Ads SDK 用于展示激励视频和插屏广告。广告合作伙伴可能会收集匿名技术信息（如设备广告标识符、设备型号、系统版本、IP 地址），以展示相关广告，详情请参阅 Yandex 隐私政策：<a href=\"https://yandex.com/legal/confidential/\" target=\"_blank\" rel=\"noopener\">https://yandex.com/legal/confidential/</a>。"
+      ],
+      [
+        "4. 故障反馈与技术日志",
+        "当您在反馈页面主动点击「发送错误报告」时，应用会生成一封附带本地技术日志及设备型号信息的邮件草稿，由您通过自己的邮件客户端决定是否发送。收集的信息仅用于排查和修复程序错误。"
+      ],
+      [
+        "5. 联系开发者",
+        "如对本隐私政策有任何疑问，请通过电子邮件联系开发者：<a href=\"mailto:odinokoi.slonik@mail.ru\">odinokoi.slonik@mail.ru</a>。"
+      ]
+    ],
+    "backLink": "← 返回主页与使用指南"
+  },
+  "es": {
+    "pageTitle": "Política de privacidad — SmenaCash",
+    "brand": "SmenaCash",
+    "h1": "Política de privacidad de SmenaCash",
+    "updated": "Última actualización: 2026.",
+    "sections": [
+      [
+        "1. Disposiciones generales",
+        "Esta Política de privacidad describe cómo se trata la información al utilizar la aplicación móvil SmenaCash."
+      ],
+      [
+        "2. Datos almacenados en tu dispositivo",
+        "Todos los datos sobre turnos laborales, tarifas, alarmas, bajas médicas, multas, deducciones y notas se guardan exclusivamente de forma local en tu dispositivo (o en los archivos de copia de seguridad JSON que tú mismo crees) y nunca se envían a servidores del desarrollador."
+      ],
+      [
+        "3. SDK de publicidad (Yandex Mobile Ads)",
+        "La aplicación utiliza Yandex Mobile Ads SDK para mostrar anuncios. El socio publicitario puede recopilar datos técnicos anonimizados (identificador publicitario, modelo de dispositivo, versión del sistema operativo, dirección IP) para mostrar anuncios relevantes de acuerdo con la Política de privacidad de Yandex: <a href=\"https://yandex.com/legal/confidential/\" target=\"_blank\" rel=\"noopener\">https://yandex.com/legal/confidential/</a>."
+      ],
+      [
+        "4. Soporte técnico y registros de errores",
+        "Al pulsar voluntariamente «Enviar por correo» en la sección de informe de errores, la app prepara un correo adjuntando el archivo técnico de registros y el modelo del dispositivo. Tú mismo envías el mensaje desde tu aplicación de correo. Estos datos se utilizan únicamente para corregir errores."
+      ],
+      [
+        "5. Contacto del desarrollador",
+        "Si tienes preguntas sobre privacidad, escribe a: <a href=\"mailto:odinokoi.slonik@mail.ru\">odinokoi.slonik@mail.ru</a>."
+      ]
+    ],
+    "backLink": "← Volver a la página principal y guía"
+  }
+};
+
+    const SUPPORTED = ['ru', 'en', 'zh', 'es'];
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase().slice(0, 2);
+      if (SUPPORTED.includes(q)) return q;
+      try {
+        const saved = localStorage.getItem('smenacash_lang');
+        if (SUPPORTED.includes(saved)) return saved;
+      } catch (e) {}
+      const nav = (navigator.language || 'ru').toLowerCase().slice(0, 2);
+      return SUPPORTED.includes(nav) ? nav : 'ru';
+    }
+
+    function setLang(lang) {
+      if (!SUPPORTED.includes(lang)) lang = 'ru';
+      const t = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+      const brandEl = document.getElementById('brand');
+      brandEl.textContent = t.brand;
+      brandEl.href = 'index.html?lang=' + lang;
+      document.getElementById('h1').textContent = t.h1;
+      document.getElementById('updated').textContent = t.updated;
+      document.getElementById('sectionsContainer').innerHTML = t.sections
+        .map(([title, body]) => '<section class="card"><h2>' + title + '</h2><p>' + body + '</p></section>')
+        .join('');
+      const bLink = document.getElementById('backLink');
+      bLink.textContent = t.backLink;
+      bLink.href = 'index.html?lang=' + lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      try { localStorage.setItem('smenacash_lang', lang); } catch (e) {}
+    }
+
+    setLang(detectInitialLang());
+  </script>
 </body>
 </html>
